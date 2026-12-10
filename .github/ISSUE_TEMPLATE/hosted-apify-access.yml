@@ -1,0 +1,35 @@
+name: Request Hosted SignalDelta Apify Actor Access
+description: Request early access to the hosted 8-ATS Auto-Discovery + Stateful Weekly Delta Apify Actor (Pay-Per-Event, $0.005/domain + $0.002/new job).
+title: "[Early Access] Hosted SignalDelta Actor"
+labels: ["hosted-actor-waitlist"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing **SignalDelta**! Fill out these 3 quick fields so we prioritize the exact ATS platforms and Clay/n8n outputs your team needs.
+  - type: dropdown
+    id: volume
+    attributes:
+      label: How many target company domains do you monitor weekly?
+      options:
+        - "1–100 domains"
+        - "100–500 domains"
+        - "500–2,000 domains"
+        - "2,000+ domains (Agency / RevOps)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: stack
+    attributes:
+      label: Where do you send hiring signals?
+      options:
+        - label: Clay
+        - label: n8n
+        - label: Slack / Webhook
+        - label: Claude / Cursor MCP
+        - label: Direct API / CRM (HubSpot / Salesforce)
+  - type: input
+    id: ats_needed
+    attributes:
+      label: Any extra ATS boards needed beyond Greenhouse, Ashby, Lever, Workable, SmartRecruiters?
+      placeholder: "e.g., Workday, BambooHR, Recruitee, Rippling, Gem..."

@@ -1,0 +1,401 @@
+{
+  "generated_at": "2026-12-10T19:22:40+00:00",
+  "benchmark_summary": {
+    "domains_checked": 5,
+    "ats_detected": 5,
+    "total_jobs_indexed_run1": 2111,
+    "duplicate_jobs_emitted_run2": 0,
+    "proxy_cost_usd": 0.0
+  },
+  "companies": [
+    {
+      "domain": "stripe.com",
+      "status": "detected",
+      "ats": "greenhouse",
+      "slug": "stripe",
+      "is_baseline_run": true,
+      "total_open_roles": 727,
+      "prev_open_roles": 0,
+      "new_roles_count": 727,
+      "closed_roles_count": 0,
+      "hiring_velocity_pct": 0.0,
+      "new_exec_hires": 17,
+      "detected_buying_signals": [
+        "AI_LLM",
+        "Databricks",
+        "HIPAA",
+        "HubSpot",
+        "ISO27001",
+        "Kubernetes",
+        "NetSuite",
+        "SOC2",
+        "Salesforce",
+        "Shopify",
+        "Snowflake",
+        "Terraform",
+        "Workday",
+        "dbt"
+      ]
+    },
+    {
+      "domain": "linear.app",
+      "status": "detected",
+      "ats": "ashby",
+      "slug": "linear",
+      "is_baseline_run": true,
+      "total_open_roles": 31,
+      "prev_open_roles": 0,
+      "new_roles_count": 31,
+      "closed_roles_count": 0,
+      "hiring_velocity_pct": 0.0,
+      "new_exec_hires": 0,
+      "detected_buying_signals": [
+        "AI_LLM",
+        "HubSpot",
+        "Kubernetes",
+        "Workday"
+      ]
+    },
+    {
+      "domain": "figma.com",
+      "status": "detected",
+      "ats": "greenhouse",
+      "slug": "figma",
+      "is_baseline_run": true,
+      "total_open_roles": 148,
+      "prev_open_roles": 0,
+      "new_roles_count": 148,
+      "closed_roles_count": 0,
+      "hiring_velocity_pct": 0.0,
+      "new_exec_hires": 0,
+      "detected_buying_signals": [
+        "AI_LLM",
+        "ISO27001",
+        "Kubernetes",
+        "NetSuite",
+        "SOC2",
+        "Salesforce",
+        "Snowflake",
+        "Terraform",
+        "Workday",
+        "dbt",
+        "n8n"
+      ]
+    },
+    {
+      "domain": "palantir.com",
+      "status": "detected",
+      "ats": "lever",
+      "slug": "palantir",
+      "is_baseline_run": true,
+      "total_open_roles": 309,
+      "prev_open_roles": 0,
+      "new_roles_count": 309,
+      "closed_roles_count": 0,
+      "hiring_velocity_pct": 0.0,
+      "new_exec_hires": 0,
+      "detected_buying_signals": [
+        "AI_LLM",
+        "ISO27001",
+        "Kubernetes"
+      ]
+    },
+    {
+      "domain": "openai.com",
+      "status": "detected",
+      "ats": "ashby",
+      "slug": "openai",
+      "is_baseline_run": true,
+      "total_open_roles": 896,
+      "prev_open_roles": 0,
+      "new_roles_count": 896,
+      "closed_roles_count": 0,
+      "hiring_velocity_pct": 0.0,
+      "new_exec_hires": 17,
+      "detected_buying_signals": [
+        "AI_LLM",
+        "Databricks",
+        "HIPAA",
+        "ISO27001",
+        "Kubernetes",
+        "SOC2",
+        "Salesforce",
+        "Snowflake",
+        "Terraform",
+        "Workday",
+        "dbt"
+      ]
+    }
+  ],
+  "highlighted_signal_jobs": [
+    {
+      "job_id": "ashby:openai:deacd43e-9c1b-467c-96e2-11f4f6bdb139",
+      "ats": "ashby",
+      "slug": "openai",
+      "title": "Head of Dedicated Support Engineering",
+      "location": "San Francisco",
+      "department": "User Operations",
+      "url": "https://jobs.ashbyhq.com/openai/deacd43e-9c1b-467c-96e2-11f4f6bdb139",
+      "updated_at": "2026-09-18T03:51:38.928+00:00",
+      "is_exec_hire": true,
+      "salary_band": "$347K – $385K • Offers Equity",
+      "buying_signals": [
+        "AI_LLM"
+      ],
+      "domain": "openai.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "ashby:openai:144b12f3-5821-4727-a266-b5ed9ff46fd2",
+      "ats": "ashby",
+      "slug": "openai",
+      "title": "Head of Finance - Data Centers",
+      "location": "San Francisco",
+      "department": "XYZ - Exec",
+      "url": "https://jobs.ashbyhq.com/openai/144b12f3-5821-4727-a266-b5ed9ff46fd2",
+      "updated_at": "2026-09-18T20:00:58.662+00:00",
+      "is_exec_hire": true,
+      "salary_band": "$347K – $385K • Offers Equity",
+      "buying_signals": [
+        "AI_LLM"
+      ],
+      "domain": "openai.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "ashby:openai:4aa1dcbf-166a-4538-ae4e-08cf39c7ff23",
+      "ats": "ashby",
+      "slug": "openai",
+      "title": "Head of Employee Tech & Experience (ETX)",
+      "location": "San Francisco",
+      "department": "IT",
+      "url": "https://jobs.ashbyhq.com/openai/4aa1dcbf-166a-4538-ae4e-08cf39c7ff23",
+      "updated_at": "2026-09-22T22:17:53.988+00:00",
+      "is_exec_hire": true,
+      "salary_band": "$313K – $347K • Offers Equity",
+      "buying_signals": [
+        "AI_LLM"
+      ],
+      "domain": "openai.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "gh:stripe:8358044",
+      "ats": "greenhouse",
+      "slug": "stripe",
+      "title": "Global Head of Partner Solutions Architecture",
+      "location": "US",
+      "department": "1160 Partner Solution Engineering",
+      "url": "https://stripe.com/jobs/search?gh_jid=8358044",
+      "updated_at": "2026-11-19T12:12:31-05:00",
+      "is_exec_hire": true,
+      "salary_band": "",
+      "buying_signals": [
+        "Salesforce"
+      ],
+      "domain": "stripe.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "gh:stripe:8175834",
+      "ats": "greenhouse",
+      "slug": "stripe",
+      "title": "Head of Customer Success Management (China Market)",
+      "location": "Singapore",
+      "department": "1340 Customer Success Management",
+      "url": "https://stripe.com/jobs/search?gh_jid=8175834",
+      "updated_at": "2026-11-19T12:10:03-05:00",
+      "is_exec_hire": true,
+      "salary_band": "",
+      "buying_signals": [
+        "Shopify"
+      ],
+      "domain": "stripe.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "gh:stripe:8175669",
+      "ats": "greenhouse",
+      "slug": "stripe",
+      "title": "Global Head of Specialist Solutions Architecture, Revenue Suite",
+      "location": "USA",
+      "department": "1154 Specialized Solutions Architecture",
+      "url": "https://stripe.com/jobs/search?gh_jid=8175669",
+      "updated_at": "2026-11-19T12:12:25-05:00",
+      "is_exec_hire": true,
+      "salary_band": "",
+      "buying_signals": [],
+      "domain": "stripe.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "gh:figma:6233040004",
+      "ats": "greenhouse",
+      "slug": "figma",
+      "title": "Data & Integration Engineer, Business Systems",
+      "location": "San Francisco, CA • New York, NY • United States",
+      "department": "Business Operations",
+      "url": "https://boards.greenhouse.io/figma/jobs/6233040004?gh_jid=6233040004",
+      "updated_at": "2026-10-27T14:10:49-04:00",
+      "is_exec_hire": false,
+      "salary_band": "$153,000",
+      "buying_signals": [
+        "Snowflake",
+        "dbt",
+        "Salesforce",
+        "NetSuite",
+        "Workday"
+      ],
+      "domain": "figma.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "gh:figma:6233043004",
+      "ats": "greenhouse",
+      "slug": "figma",
+      "title": "AI Engineer, Internal Tools",
+      "location": "San Francisco, CA • New York, NY • United States",
+      "department": "Business Operations",
+      "url": "https://boards.greenhouse.io/figma/jobs/6233043004?gh_jid=6233043004",
+      "updated_at": "2026-10-27T14:11:12-04:00",
+      "is_exec_hire": false,
+      "salary_band": "$153,000",
+      "buying_signals": [
+        "Salesforce",
+        "NetSuite",
+        "Workday",
+        "AI_LLM"
+      ],
+      "domain": "figma.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "ashby:linear:12f8f208-0b9c-4569-bb3d-41c8a197029e",
+      "ats": "ashby",
+      "slug": "linear",
+      "title": "Senior / Staff Product Engineer",
+      "location": "North America",
+      "department": "Product",
+      "url": "https://jobs.ashbyhq.com/linear/12f8f208-0b9c-4569-bb3d-41c8a197029e",
+      "updated_at": "2026-03-04T02:08:44.483+00:00",
+      "is_exec_hire": false,
+      "salary_band": "$240,000–$320,000",
+      "buying_signals": [
+        "Kubernetes",
+        "Workday",
+        "AI_LLM"
+      ],
+      "domain": "linear.app",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "ashby:linear:0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+      "ats": "ashby",
+      "slug": "linear",
+      "title": "Product Engineer",
+      "location": "North America",
+      "department": "Product",
+      "url": "https://jobs.ashbyhq.com/linear/0c7c2e26-0a98-42cf-a47c-9a3999fb513b",
+      "updated_at": "2026-06-09T18:45:53.014+00:00",
+      "is_exec_hire": false,
+      "salary_band": "$174,000–$245,000",
+      "buying_signals": [
+        "Kubernetes",
+        "Workday",
+        "AI_LLM"
+      ],
+      "domain": "linear.app",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "ashby:linear:4c4f5bf5-0628-4145-b211-eb533edab8d1",
+      "ats": "ashby",
+      "slug": "linear",
+      "title": "Field Marketing Manager",
+      "location": "North America",
+      "department": "GTM",
+      "url": "https://jobs.ashbyhq.com/linear/4c4f5bf5-0628-4145-b211-eb533edab8d1",
+      "updated_at": "2026-10-21T22:06:41.911+00:00",
+      "is_exec_hire": false,
+      "salary_band": "$144,000–$179,500",
+      "buying_signals": [
+        "HubSpot",
+        "Workday",
+        "AI_LLM"
+      ],
+      "domain": "linear.app",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "gh:figma:6211088004",
+      "ats": "greenhouse",
+      "slug": "figma",
+      "title": "Director, Governance Risk & Compliance",
+      "location": "San Francisco, CA • New York, NY • United States",
+      "department": "Business Operations",
+      "url": "https://boards.greenhouse.io/figma/jobs/6211088004?gh_jid=6211088004",
+      "updated_at": "2026-10-27T13:40:12-04:00",
+      "is_exec_hire": false,
+      "salary_band": "$235,000",
+      "buying_signals": [
+        "SOC2",
+        "ISO27001"
+      ],
+      "domain": "figma.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "lever:palantir:373367a9-3160-49d8-b7af-2efec062fad1",
+      "ats": "lever",
+      "slug": "palantir",
+      "title": "Software Engineer, Internship - Production Infrastructure",
+      "location": "Seattle, WA",
+      "department": "Dev",
+      "url": "https://jobs.lever.co/palantir/373367a9-3160-49d8-b7af-2efec062fad1",
+      "updated_at": "1750968313023",
+      "is_exec_hire": false,
+      "salary_band": "",
+      "buying_signals": [
+        "Kubernetes",
+        "AI_LLM"
+      ],
+      "domain": "palantir.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "lever:palantir:15844944-fb69-4b57-9531-e988650b20c6",
+      "ats": "lever",
+      "slug": "palantir",
+      "title": "Software Engineer, New Grad - Production Infrastructure",
+      "location": "Washington, D.C.",
+      "department": "Dev",
+      "url": "https://jobs.lever.co/palantir/15844944-fb69-4b57-9531-e988650b20c6",
+      "updated_at": "1755596238891",
+      "is_exec_hire": false,
+      "salary_band": "",
+      "buying_signals": [
+        "Kubernetes",
+        "AI_LLM"
+      ],
+      "domain": "palantir.com",
+      "event": "BASELINE"
+    },
+    {
+      "job_id": "lever:palantir:4d3986f0-4c01-4327-a0e4-e7d9bc7bc0c3",
+      "ats": "lever",
+      "slug": "palantir",
+      "title": "Compliance Analyst",
+      "location": "Washington, D.C.",
+      "department": "Information Security",
+      "url": "https://jobs.lever.co/palantir/4d3986f0-4c01-4327-a0e4-e7d9bc7bc0c3",
+      "updated_at": "1750176235223",
+      "is_exec_hire": false,
+      "salary_band": "",
+      "buying_signals": [
+        "ISO27001"
+      ],
+      "domain": "palantir.com",
+      "event": "BASELINE"
+    }
+  ]
+}

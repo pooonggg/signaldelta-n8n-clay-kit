@@ -1,0 +1,6 @@
+# Sample B2B target account domains for SignalDelta ($0 zero-proxy ATS discovery)
+stripe.com
+linear.app
+figma.com
+palantir.com
+openai.com

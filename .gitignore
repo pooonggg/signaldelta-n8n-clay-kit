@@ -1,0 +1,6 @@
+state/
+output/
+__pycache__/
+*.pyc
+.env
+LAUNCH_COPY_PRIVATE.md
