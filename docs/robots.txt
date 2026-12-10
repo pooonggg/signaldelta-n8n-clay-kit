@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pooonggg.github.io/signaldelta-n8n-clay-kit/sitemap.xml
