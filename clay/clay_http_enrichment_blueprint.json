@@ -1,62 +1,71 @@
 {
-  "name": "SignalDelta — Clay HTTP API Column Blueprint (Zero-Credit ATS Hiring Signals)",
-  "version": "1.0.0",
-  "purpose": "Replace $2-$5/1K native Clay job enrichments with $0 direct public ATS JSON lookups, or upgrade to Hosted SignalDelta Apify Actor for 8+ ATS auto-discovery + stateful weekly diffs.",
+  "name": "SignalDelta v1.1 — Clay HTTP API Column Blueprint (Zero-Credit ATS Hiring Signals)",
+  "version": "1.1.0",
+  "target_user": "B2B Outbound Agencies & RevOps / GTM Engineers using Clay tables",
+  "purpose": "Replace $2-$5/1K native Clay job enrichments with $0 direct public ATS JSON lookups + in-table buying-signal detection, or upgrade to Hosted SignalDelta Apify Actor for /careers auto-discovery & stateful weekly diffs.",
+  "setup_notes": [
+    "Enable 'Ignore errors' / 'Continue on error' on HTTP columns 2-4 so 404 responses cleanly trigger the next ATS fallback.",
+    "Check Ashby BEFORE Greenhouse if targeting high-growth AI/fintech startups (e.g. Ramp, Linear, OpenAI, Notion, Supabase)."
+  ],
   "columns": [
     {
       "step": 1,
       "column_name": "ATS_Slug",
       "type": "Formula",
-      "formula": "REGEX_REPLACE(LOWER({{Company Domain}}), \"^(https?://)?(www\\.)?|\\..*$\", \"\")",
-      "notes": "Extracts clean base company slug (e.g., stripe.com -> stripe)."
+      "formula": "REGEX_REPLACE(LOWER({{Company Domain}}), \"^(https?://)?(www\\.)?|(hq)?\\..*$\", \"\")",
+      "notes": "Extracts clean base slug (e.g., datadoghq.com -> datadog, stripe.com -> stripe)."
     },
     {
       "step": 2,
-      "column_name": "Greenhouse_Jobs_HTTP",
+      "column_name": "Ashby_Jobs_HTTP",
       "type": "HTTP API (GET)",
-      "endpoint": "https://boards-api.greenhouse.io/v1/boards/{{ATS_Slug}}/jobs?content=true",
-      "headers": {
-        "Accept": "application/json"
-      },
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/{{ATS_Slug}}?includeCompensation=true",
+      "headers": { "Accept": "application/json" },
+      "ignore_http_errors": true,
       "cost_per_row_credits": 0,
       "extract_fields": {
-        "open_role_count": "{{Greenhouse_Jobs_HTTP.jobs.length}}",
-        "latest_job_title": "{{Greenhouse_Jobs_HTTP.jobs[0].title}}",
-        "latest_job_url": "{{Greenhouse_Jobs_HTTP.jobs[0].absolute_url}}"
+        "open_role_count": "{{Ashby_Jobs_HTTP.jobs.length}}",
+        "latest_job_title": "{{Ashby_Jobs_HTTP.jobs[0].title}}",
+        "salary_summary": "{{Ashby_Jobs_HTTP.jobs[0].compensation.compensationTierSummary}}"
       }
     },
     {
       "step": 3,
-      "column_name": "Ashby_Fallback_HTTP",
+      "column_name": "Greenhouse_Fallback_HTTP",
       "type": "HTTP API (GET)",
-      "run_condition": "!{{Greenhouse_Jobs_HTTP.jobs.length}}",
-      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/{{ATS_Slug}}?includeCompensation=true",
-      "headers": {
-        "Accept": "application/json"
-      },
+      "run_condition": "!{{Ashby_Jobs_HTTP.jobs.length}}",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/{{ATS_Slug}}/jobs?content=true",
+      "headers": { "Accept": "application/json" },
+      "ignore_http_errors": true,
       "cost_per_row_credits": 0,
       "extract_fields": {
-        "open_role_count": "{{Ashby_Fallback_HTTP.jobs.length}}",
-        "latest_job_title": "{{Ashby_Fallback_HTTP.jobs[0].title}}",
-        "salary_summary": "{{Ashby_Fallback_HTTP.jobs[0].compensation.compensationTierSummary}}"
+        "open_role_count": "{{Greenhouse_Fallback_HTTP.jobs.length}}",
+        "latest_job_title": "{{Greenhouse_Fallback_HTTP.jobs[0].title}}",
+        "latest_job_url": "{{Greenhouse_Fallback_HTTP.jobs[0].absolute_url}}"
       }
     },
     {
       "step": 4,
       "column_name": "Lever_Fallback_HTTP",
       "type": "HTTP API (GET)",
-      "run_condition": "!{{Greenhouse_Jobs_HTTP.jobs.length}} && !{{Ashby_Fallback_HTTP.jobs.length}}",
+      "run_condition": "!{{Ashby_Jobs_HTTP.jobs.length}} && !{{Greenhouse_Fallback_HTTP.jobs.length}}",
       "endpoint": "https://api.lever.co/v0/postings/{{ATS_Slug}}?mode=json",
-      "headers": {
-        "Accept": "application/json"
-      },
+      "headers": { "Accept": "application/json" },
+      "ignore_http_errors": true,
       "cost_per_row_credits": 0
     },
     {
       "step": 5,
+      "column_name": "Buying_Signals_Detected",
+      "type": "Formula",
+      "formula": "(() => { const raw = JSON.stringify({{Ashby_Jobs_HTTP.jobs}} || {{Greenhouse_Fallback_HTTP.jobs}} || {{Lever_Fallback_HTTP}} || ''); const tags = []; if (/soc\\s*2/i.test(raw)) tags.push('SOC2'); if (/snowflake/i.test(raw)) tags.push('Snowflake'); if (/salesforce/i.test(raw)) tags.push('Salesforce'); if (/hubspot/i.test(raw)) tags.push('HubSpot'); if (/databricks/i.test(raw)) tags.push('Databricks'); if (/\\b(vp|vice president|head of|chief)\\b/i.test(raw)) tags.push('EXEC_HIRE'); return tags.join(', '); })()",
+      "notes": "Zero-credit in-table tech-stack & exec-hire signal extractor."
+    },
+    {
+      "step": 6,
       "column_name": "SignalDelta_Hosted_Apify_Upgrade (Optional)",
       "type": "Apify Actor / HTTP POST",
-      "when_to_use": "When monitoring 100-5,000 domains weekly and you need automatic ATS auto-discovery across 8+ platforms + persistent stateful NEW-only job delta + SOC2/Snowflake/Salesforce keyword extraction without burning Clay credits on unchanged rows.",
+      "when_to_use": "When monitoring 100-5,000 domains weekly and you need /careers HTML auto-discovery across 8+ ATS platforms + persistent stateful NEW-only job delta (zero duplicate Clay row enrichment).",
       "early_access_request": "https://github.com/pooonggg/signaldelta-n8n-clay-kit/issues/new?template=hosted-apify-access.yml"
     }
   ]
